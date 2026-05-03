@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SlotRenderer from '../components/SlotRenderer.astro';
+import { getEntry } from 'astro:content';
+
+const page = await getEntry('pages', 'work');
+const slots = page?.data ?? [];
+---
+
+<BaseLayout title="Work — Claudio Canziani" description="Work experience: QA at NEXT Munich, research assistant at TUM Machine Elements.">
+  {slots.map((slotData) => (
+    <SlotRenderer slotData={slotData} />
+  ))}
+</BaseLayout>

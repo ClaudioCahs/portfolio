@@ -1,0 +1,118 @@
+---
+interface LanguageItem {
+  language: string;
+  level: string;
+}
+
+interface LanguageListContent {
+  items: LanguageItem[];
+}
+
+interface Props {
+  slotData: {
+    type: 'language_list';
+    content: LanguageListContent;
+  };
+}
+
+const { slotData } = Astro.props;
+const { items } = slotData.content as LanguageListContent;
+
+// Map levels to a numeric progress value for display
+const levelMap: Record<string, number> = {
+  'Native': 100,
+  'C2': 90,
+  'C1': 78,
+  'B2': 65,
+  'B1': 52,
+  'A2': 38,
+  'A1': 25,
+};
+---
+
+<section class="lang-section section">
+  <div class="container">
+    <h2 class="section-heading">Languages</h2>
+    <div class="lang-list">
+      {items.map((item) => {
+        const pct = levelMap[item.level] ?? 50;
+        return (
+          <div class="lang-item">
+            <div class="lang-header">
+              <span class="lang-name">{item.language}</span>
+              <span class="lang-level">{item.level}</span>
+            </div>
+            <div class="lang-bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${item.language}: ${item.level}`}>
+              <div class="lang-bar-fill" style={`width: ${pct}%`}></div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-heading {
+    margin-bottom: var(--space-8);
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-heading::after {
+    content: '';
+    display: block;
+    margin-top: var(--space-2);
+    height: 4px;
+    width: 48px;
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+  }
+
+  .lang-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-6);
+    max-width: 640px;
+  }
+
+  .lang-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .lang-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .lang-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .lang-level {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    padding: 1px 8px;
+    border-radius: var(--radius-full);
+  }
+
+  .lang-bar {
+    height: 6px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .lang-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
+    border-radius: var(--radius-full);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+</style>

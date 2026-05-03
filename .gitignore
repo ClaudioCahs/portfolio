@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+site/dist/
+.astro/
+
+# Private pipeline inputs and intermediate handoffs
+inputs/
+handoffs/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Contact from '../components/Contact.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Claudio Canziani — Portfolio',
+  description = 'Portfolio of Claudio Canziani, mech-eng & CS student at TUM, industrial and QA engineer.',
+} = Astro.props;
+
+const footerSlotData = {
+  type: 'contact' as const,
+  content: {
+    emails: ['claudiocahs@gmail.com', 'claudio.canziani@tum.de'],
+    email_link_style: 'mailto',
+    cv_download: { label: 'Download CV', href: '/cv.pdf' },
+    social_links: [] as { label: string; href: string }[],
+    copyright: '© 2026 Claudio A. Canziani Auad',
+  },
+};
+
+const navSlotData = {
+  type: 'nav' as const,
+  content: {
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'About', href: '/about' },
+      { label: 'Work', href: '/work' },
+      { label: 'Projects', href: '/projects' },
+      { label: 'Photos', href: '/photos' },
+      { label: 'Games', href: '/games' },
+    ],
+    cv_button: { label: 'Download CV', href: '/cv.pdf' },
+  },
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Nav slotData={navSlotData} />
+    <main>
+      <slot />
+    </main>
+    <Contact slotData={footerSlotData} isFooter={true} />
+  </body>
+</html>

@@ -1,0 +1,46 @@
+---
+/**
+ * SlotRenderer — dispatches a typed slot object to the right component.
+ *
+ * Architecture rule: adding a new slot type (e.g. game_embed) requires:
+ *   1. Create src/components/GameEmbed.astro
+ *   2. Add one new conditional line here
+ * Nothing else changes. This is load-bearing for v2 forward-compat.
+ */
+import Hero from './Hero.astro';
+import CardGrid from './CardGrid.astro';
+import Prose from './Prose.astro';
+import Timeline from './Timeline.astro';
+import LanguageList from './LanguageList.astro';
+import SkillGroups from './SkillGroups.astro';
+import AwardList from './AwardList.astro';
+import Contact from './Contact.astro';
+import PhotoGallery from './PhotoGallery.astro';
+import GameEmbed from './GameEmbed.astro';
+import NowList from './NowList.astro';
+
+interface Props {
+  // Accept any slot data object; the type field drives dispatch.
+  // We use `any` here intentionally so the dispatcher stays closed to modification
+  // when new slot types are added — only the component + a new line below changes.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  slotData: Record<string, any>;
+}
+
+const { slotData } = Astro.props;
+const slotType: string = slotData.type;
+---
+
+{/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+{slotType === 'hero' && <Hero slotData={slotData as any} />}
+{slotType === 'card_grid' && <CardGrid slotData={slotData as any} />}
+{slotType === 'prose' && <Prose slotData={slotData as any} />}
+{slotType === 'timeline' && <Timeline slotData={slotData as any} />}
+{slotType === 'language_list' && <LanguageList slotData={slotData as any} />}
+{slotType === 'skill_groups' && <SkillGroups slotData={slotData as any} />}
+{slotType === 'award_list' && <AwardList slotData={slotData as any} />}
+{slotType === 'contact' && <Contact slotData={slotData as any} />}
+{slotType === 'photo_gallery' && <PhotoGallery slotData={slotData as any} />}
+{slotType === 'game_embed' && <GameEmbed slotData={slotData as any} />}
+{slotType === 'now_list' && <NowList slotData={slotData as any} />}
+<!-- nav is rendered directly in BaseLayout, not through SlotRenderer -->

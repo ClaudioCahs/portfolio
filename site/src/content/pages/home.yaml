@@ -1,0 +1,34 @@
+# Home page slots — matches spec_v2.md
+- type: hero
+  content:
+    visual: abstract_shape
+    headline: "[DRAFT] hey, I'm Claudio."
+    subhead: "[DRAFT] mech-eng student at TUM. industrial and QA engineer. building AI agents on the side."
+    ctas:
+      - label: See my work
+        href: /work
+      - label: What I'm building
+        href: /projects
+
+- type: prose
+  display:
+    compact: true
+  content:
+    heading: "Bored?"
+    body: "If nothing here grabs you, I also made some small browser games. Take a break and play one."
+    cta:
+      label: "Play games"
+      href: /games
+
+- type: card_grid
+  content:
+    items:
+      - title: "About me"
+        blurb: "Where I'm from, what I'm studying, what I care about."
+        href: /about
+      - title: "What I do"
+        blurb: "QA at NEXT Munich, research at TUM Machine Elements."
+        href: /work
+      - title: "What I build"
+        blurb: "Side projects in AI, agents, and tooling."
+        href: /projects
