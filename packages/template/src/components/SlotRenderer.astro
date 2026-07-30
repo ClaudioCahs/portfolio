@@ -1,0 +1,51 @@
+---
+/**
+ * Dispatches a typed slot to its component.
+ *
+ * Architecture rule, unchanged from the original pipeline and still load-bearing:
+ * adding a slot type is one new component file plus one line here. If a change
+ * ever needs more than that, the abstraction has leaked.
+ *
+ * The anchor wrapper lives here rather than in each component so that adding a
+ * slot type stays a two-file change. `scroll-margin-top` keeps the sticky nav
+ * from covering the heading you just jumped to.
+ */
+import type { Slot } from '@portfolio/schema';
+import Hero from './Hero.astro';
+import Prose from './Prose.astro';
+import CardGrid from './CardGrid.astro';
+import Timeline from './Timeline.astro';
+import SkillGroups from './SkillGroups.astro';
+import AwardList from './AwardList.astro';
+import LanguageList from './LanguageList.astro';
+import PhotoGallery from './PhotoGallery.astro';
+import NowList from './NowList.astro';
+import GameEmbed from './GameEmbed.astro';
+import ContactSection from './ContactSection.astro';
+
+interface Props {
+  slot: Slot;
+}
+
+const { slot } = Astro.props;
+---
+
+<div id={slot.anchor || undefined} class:list={[slot.anchor && 'slot-anchor']}>
+  {slot.type === 'hero' && <Hero slot={slot} />}
+  {slot.type === 'prose' && <Prose slot={slot} />}
+  {slot.type === 'card_grid' && <CardGrid slot={slot} />}
+  {slot.type === 'timeline' && <Timeline slot={slot} />}
+  {slot.type === 'skill_groups' && <SkillGroups slot={slot} />}
+  {slot.type === 'award_list' && <AwardList slot={slot} />}
+  {slot.type === 'language_list' && <LanguageList slot={slot} />}
+  {slot.type === 'photo_gallery' && <PhotoGallery slot={slot} />}
+  {slot.type === 'now_list' && <NowList slot={slot} />}
+  {slot.type === 'game_embed' && <GameEmbed slot={slot} />}
+  {slot.type === 'contact' && <ContactSection slot={slot} />}
+</div>
+
+<style>
+  .slot-anchor {
+    scroll-margin-top: 5rem;
+  }
+</style>

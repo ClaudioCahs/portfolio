@@ -1,0 +1,17 @@
+/*
+ * Self-hosted webfonts. No CDN request, so a visitor's IP never reaches a third
+ * party — the previous version loaded these from fonts.googleapis.com, which is
+ * a real GDPR problem when the audience is EU students and the data is CVs.
+ *
+ * All six families are declared even though a given site uses one or two. That
+ * costs a couple of kilobytes of CSS and nothing else: browsers only download
+ * the font file for a family that rendered text actually matches.
+ */
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/manrope/index.css';
+@import '@fontsource-variable/space-grotesk/index.css';
+@import '@fontsource-variable/source-serif-4/index.css';
+@import '@fontsource-variable/fraunces/index.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import '@fontsource/ibm-plex-mono/700.css';

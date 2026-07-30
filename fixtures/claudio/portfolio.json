@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "site": {
+    "name": "Claudio Canziani",
+    "initials": "CC",
+    "tagline": "Mech-eng student at TUM, industrial and QA engineer, building AI agents on the side.",
+    "language": "en",
+    "emails": ["claudiocahs@gmail.com", "claudio.canziani@tum.de"],
+    "links": [],
+    "cvPath": "/cv.pdf",
+    "cvLabel": "Download CV",
+    "copyright": "© 2026 Claudio A. Canziani Auad",
+    "seo": {
+      "title": "Claudio Canziani — Portfolio",
+      "description": "Portfolio of Claudio Canziani, mech-eng & CS student at TUM, industrial and QA engineer."
+    }
+  },
+  "theme": {
+    "name": "Warm minimal",
+    "light": {
+      "bg": "#fafaf8",
+      "surface": "#f2f1ee",
+      "border": "#e0ddd8",
+      "text": "#1a1917",
+      "textMuted": "#615e56",
+      "accent": "#4f46e5",
+      "accent2": "#d9600a"
+    },
+    "dark": {
+      "bg": "#16151a",
+      "surface": "#201f26",
+      "border": "#33313c",
+      "text": "#f4f3f0",
+      "textMuted": "#a9a5b3",
+      "accent": "#a5b4fc",
+      "accent2": "#fdba74"
+    },
+    "fonts": { "sans": "inter", "display": "inter" },
+    "density": "comfortable",
+    "radius": "soft",
+    "heroVisual": "abstract_shape"
+  },
+  "pages": [
+    {
+      "slug": "",
+      "title": "Home",
+      "description": "Mech-eng student at TUM, industrial and QA engineer, building AI agents on the side.",
+      "hiddenFromNav": false,
+      "slots": [
+        {
+          "type": "hero",
+          "content": {
+            "visual": "abstract_shape",
+            "headline": "hey, I'm Claudio.",
+            "subhead": "mech-eng student at TUM. industrial and QA engineer. building AI agents on the side.",
+            "ctas": [
+              { "label": "See my work", "href": "/work" },
+              { "label": "What I'm building", "href": "/projects" }
+            ]
+          }
+        },
+        {
+          "type": "prose",
+          "display": { "compact": true },
+          "content": {
+            "heading": "Bored?",
+            "body": "If nothing here grabs you, I also made some small browser games. Take a break and play one.",
+            "cta": { "label": "Play games", "href": "/games" }
+          }
+        },
+        {
+          "type": "card_grid",
+          "content": {
+            "items": [
+              {
+                "title": "About me",
+                "blurb": "Where I'm from, what I'm studying, what I care about.",
+                "href": "/about"
+              },
+              {
+                "title": "What I do",
+                "blurb": "QA at NEXT Munich, research at TUM Machine Elements.",
+                "href": "/work"
+              },
+              {
+                "title": "What I build",
+                "blurb": "Side projects in AI, agents, and tooling.",
+                "href": "/projects"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "title": "About",
+      "description": "Where I'm from, what I'm studying, and what I do when I'm not studying.",
+      "hiddenFromNav": false,
+      "slots": [
+        {
+          "type": "prose",
+          "content": {
+            "heading": "About me",
+            "body": "I was born in Santiago de Chile in 2002, Italian-Chilean by passport, and have lived in München since 2021 when I started at TUM. I came in on a B.Sc. Management & Technology, realised after a year I wanted to actually build things rather than manage them, and switched into B.Sc. Engineering Sciences in 2022. Best decision I've made in this degree.\n\nFrom September 2024 to January 2025 I was on Erasmus at Politecnico di Milano, in Engineering of Computing Systems. That year is where I got hooked on machine learning and deeper computer-science topics, which ended up shaping my bachelor thesis (a comparison of physics-driven and deep-learning models for wind power forecasting, handed in October 2025, see /projects).\n\nRight now I'm at TUM doing the M.Sc. Development, Production and Management in Mechanical Engineering, working as a QA engineer at NEXT Munich, and trying to build interesting things in my spare time, including the site you're reading."
+          }
+        },
+        {
+          "type": "prose",
+          "content": {
+            "heading": "Outside the lab",
+            "body": "### Football\nI've been playing since I was four. Started at Club Manquehue in Santiago, then FC Unterföhring when I moved to Munich, and now I'm at VfB Sparta München. Twenty years in and it's still the part of the week I look forward to most.\n\nGrowing up in Chile I also did tennis, rugby, volleyball, and track and field. None of them stuck the way football did, but the rugby season explains some of the bruises.\n\n### Reading\nI started where most kids my age did: Percy Jackson, Harry Potter, Hunger Games. These days I read mostly historical fiction. My favourite is *I Am Rome* by Santiago Posteguillo. It tells the story of Julius Caesar's first big trial as a courtroom thriller. Recommend it to anyone who thinks Roman history is boring.\n\n### Music\nSpotify Wrapped told me my \"music age\" is 66, which I take as a compliment. Gustavo Cerati is my favourite artist, and *Té Para Tres* (Soda Stereo, 1990) is the song I'd pick if I had to keep one. I'm slowly learning guitar, \"slowly\" being the operative word.\n\n### Chess\nI play almost every day. **205-day streak on chess.com and counting**, currently 1546 in rapid. The streak is more impressive than the rating. I'm a steady-improver, not a prodigy."
+          }
+        },
+        {
+          "type": "now_list",
+          "display": { "last_updated_label": "Updated May 2026" },
+          "content": {
+            "heading": "Currently",
+            "intro": "A snapshot of what I'm into right now. Updated whenever I remember.",
+            "items": [
+              {
+                "label": "Reading",
+                "value": "*Die verdammt blutige Geschichte der Antike* by Michael Sommer und Stefan von der Lahr"
+              },
+              { "label": "Playing", "value": "Civilization VI" },
+              { "label": "Listening", "value": "*Wild Horses* by The Rolling Stones" },
+              { "label": "Learning", "value": "agentic AI" },
+              { "label": "Lately into", "value": "brewing beer" }
+            ],
+            "last_updated_label": "Updated May 2026"
+          }
+        },
+        {
+          "type": "timeline",
+          "content": {
+            "items": [
+              {
+                "role": "M.Sc. Development, Production and Management in Mechanical Engineering",
+                "organization": "Technische Universität München",
+                "location": "Germany",
+                "dates": "Oct 2025 – present",
+                "bullets": []
+              },
+              {
+                "role": "B.Sc. Engineering of Computing Systems (Erasmus)",
+                "organization": "Politecnico di Milano",
+                "location": "Italy",
+                "dates": "Sep 2024 – Jan 2025",
+                "bullets": []
+              },
+              {
+                "role": "B.Sc. Engineering Sciences",
+                "organization": "Technische Universität München",
+                "location": "Germany",
+                "dates": "Oct 2022 – Oct 2025",
+                "bullets": [
+                  "Bachelor thesis (grade 1.0): *Prognostic Horizons in Wind Energy — A Comparative Evaluation of Equation-Driven and Deep Sequence Models*. See [/projects#thesis](/projects#thesis) for details."
+                ]
+              },
+              {
+                "role": "B.Sc. Management and Technology (changed program)",
+                "organization": "Technische Universität München",
+                "location": "Germany",
+                "dates": "Oct 2021 – Oct 2022",
+                "bullets": []
+              },
+              {
+                "role": "Diploma of the Humanities-Scientific Upper Secondary School",
+                "organization": "The Newland School Santiago de Chile",
+                "location": "Chile",
+                "dates": "Mar 2017 – Dec 2020",
+                "bullets": []
+              }
+            ]
+          }
+        },
+        {
+          "type": "language_list",
+          "content": {
+            "items": [
+              { "language": "Spanish", "level": "Native" },
+              { "language": "English", "level": "C1" },
+              { "language": "German", "level": "C1" },
+              { "language": "Italian", "level": "B1" }
+            ]
+          }
+        },
+        {
+          "type": "skill_groups",
+          "display": {
+            "heading": "What I've studied",
+            "subhead": "The areas I went deep on, by school. Subset of coursework grouped by what actually shaped how I think."
+          },
+          "content": {
+            "groups": [
+              {
+                "name": "B.Sc. Engineering Sciences, TUM",
+                "items": [
+                  "Informatics I",
+                  "Informatics II",
+                  "Control Theory",
+                  "Systems Engineering",
+                  "Embedded Networked Systems",
+                  "Modeling of Uncertainty and Data",
+                  "Computational Solid Mechanics",
+                  "Engineering Thermodynamics",
+                  "Heat Transfer",
+                  "Fluid Mechanics"
+                ]
+              },
+              {
+                "name": "Erasmus, Politecnico di Milano",
+                "items": [
+                  "Machine Learning",
+                  "Computer Architectures and Operating Systems",
+                  "Algorithms and Data Structures",
+                  "Foundations of Entrepreneurial & Ethical Business"
+                ]
+              },
+              {
+                "name": "M.Sc. Development, Production & Management, TUM (in progress)",
+                "items": [],
+                "caption": "Coursework in progress. Back soon."
+              }
+            ]
+          }
+        },
+        {
+          "type": "skill_groups",
+          "content": {
+            "groups": [
+              { "name": "Coding", "items": ["Java", "C", "Python", "SQL", "Matlab"] },
+              {
+                "name": "Tools & platforms",
+                "items": [
+                  "Microsoft Office",
+                  "Excel",
+                  "Jira",
+                  "Word",
+                  "PowerPoint",
+                  "Outlook",
+                  "CAD",
+                  "Confluence",
+                  "Slack",
+                  "Teams"
+                ]
+              },
+              { "name": "Operating systems", "items": ["Windows"] }
+            ]
+          }
+        },
+        {
+          "type": "award_list",
+          "display": {
+            "collapsed_by_default": true,
+            "toggle_label": "Academic awards (high school)"
+          },
+          "content": {
+            "items": [
+              {
+                "date": "2021-01-08",
+                "title": "National Score PSU (top 0.1% of Chilean student generation)",
+                "organization": "Chilean national exam"
+              },
+              {
+                "date": "2020, 2018, 2017, 2016",
+                "title": "Outstanding Academic Achievement",
+                "organization": "The Newland School"
+              },
+              {
+                "date": "2020 / 2016",
+                "title": "Excellence in Mathematics",
+                "organization": "The Newland School"
+              },
+              {
+                "date": "2020-12-05",
+                "title": "Outstanding Achievement in Mathematics",
+                "organization": "The Newland School"
+              },
+              {
+                "date": "2020-12-05",
+                "title": "Outstanding Achievement in Physics",
+                "organization": "The Newland School"
+              },
+              {
+                "date": "2020-03",
+                "title": "Appointed Head of Team by the Student Council",
+                "organization": "The Newland School"
+              },
+              {
+                "date": "2013–2020",
+                "title": "Participated in The National Math Olympiad",
+                "organization": "Chile"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "work",
+      "title": "Work",
+      "description": "QA engineering at NEXT Munich and research assistance at TUM Machine Elements.",
+      "hiddenFromNav": false,
+      "slots": [
+        {
+          "type": "prose",
+          "content": {
+            "heading": "Work",
+            "body": "Here's where I've put in time professionally. Most of it has been at NEXT Munich doing QA: testing software, writing bug reports, and building out test automation. Before that I spent a stretch as a research assistant in TUM's machine elements lab, which was a very different kind of hands-on work."
+          }
+        },
+        {
+          "type": "timeline",
+          "content": {
+            "items": [
+              {
+                "role": "QA / Tester",
+                "organization": "NEXT Munich GmbH",
+                "location": "München, Germany",
+                "dates": "Apr 2024 – Sep 2024 · Apr 2025 – present",
+                "bullets": [
+                  "Manual functional testing: writing and executing test cases against features and builds.",
+                  "Bug reporting and triage in Jira.",
+                  "Test automation: writing automated tests.",
+                  "Test plans, strategy, and documentation in Confluence."
+                ]
+              },
+              {
+                "role": "Scientist Assistant",
+                "organization": "Chair of Machine Elements, Research Centre for Gears and Transmission Systems, Technische Universität München",
+                "location": "München, Germany",
+                "dates": "Dec 2022 – Mar 2024",
+                "bullets": ["Test rig operation and experimental measurements."]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "title": "Projects",
+      "description": "Bachelor thesis on wind power forecasting, plus side projects in AI and automation.",
+      "hiddenFromNav": false,
+      "slots": [
+        {
+          "type": "prose",
+          "content": {
+            "heading": "Projects",
+            "body": "Stuff I'm building outside of work and school. Mostly experiments in AI and automation. I like tinkering with things that either don't exist yet or that I think I can make better for my own use."
+          }
+        },
+        {
+          "type": "card_grid",
+          "content": {
+            "items": [
+              {
+                "id": "thesis",
+                "title": "Bachelor thesis: wind power forecasting",
+                "subtitle": "Prognostic Horizons in Wind Energy — A Comparative Evaluation of Equation-Driven and Deep Sequence Models",
+                "description": "My bachelor thesis at TUM's Professorship of Regenerative Energy Systems (Campus Straubing). Submitted October 2025, graded 1.0.\n\nThe question: when forecasting wind turbine power output 24 hours ahead, how do interpretable physics-driven models stack up against black-box deep learning, and is there a way to get the best of both?\n\nWhat I did: built and benchmarked nine models on real SCADA data from the Kelmarsh wind farm (six turbines, 2018–2021). Three families: grey-box seasonal models (SINDy-style sparse regression), deep sequence models (LSTM, LSTM+attention, Seq2Seq, TCN), and a hybrid I designed called SINN that fuses a 3D-CNN spatiotemporal encoder with the grey-box model through a learned gate.\n\nWhat I found: no single family dominated, but the hybrid SINN came out on top in MAE and R² overall. The grey-box's diurnal structure kept the long horizons sane; the neural network learned the residual nonlinearities the equations missed. Deep models alone were unstable across turbines, with Seq2Seq cheating the metrics by predicting smooth means.\n\nWhy this topic: I wanted a thesis that lived at the intersection of mechanical engineering and the machine-learning side I picked up during my Erasmus in Milan. Wind energy was the right fit: real physical system, real data, real reason to care about the answer.",
+                "tech": [
+                  "Python",
+                  "PyTorch",
+                  "NumPy / Pandas / scikit-learn",
+                  "LSTM, Seq2Seq, TCN, attention",
+                  "SINDy (sparse identification of dynamics)",
+                  "3D-CNN + grey-box hybrid (custom)",
+                  "LassoCV, Random Forest feature selection"
+                ],
+                "supervisor": "Examined by Prof. Dr.-Ing. Matthias Gaderer; supervised by M.Sc. Lingga Aksara Putra",
+                "links": [],
+                "status": "completed",
+                "date": "Oct 2025"
+              },
+              {
+                "title": "Multi-agent CV → Portfolio Pipeline",
+                "description": "A system that takes a CV PDF and, through a chain of Claude subagents, produces a fully built static portfolio site. Four stages (extractor, interviewer, builder, reviewer) hand off structured files to each other, with human checkpoints in between so I can course-correct. The site you're reading right now was built by it.",
+                "tech": ["Claude API", "Astro", "TypeScript", "Structured handoffs"],
+                "links": [],
+                "status": "in-progress"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "photos",
+      "title": "Photos",
+      "description": "A few moments from along the way.",
+      "hiddenFromNav": false,
+      "slots": [
+        {
+          "type": "prose",
+          "content": {
+            "heading": "Photos",
+            "body": "A few moments from along the way."
+          }
+        },
+        {
+          "type": "photo_gallery",
+          "content": {
+            "items": [
+              { "src": "/photos/photo-01.jpg", "alt": "Surfing" },
+              { "src": "/photos/photo-02.jpg", "alt": "With friends" },
+              { "src": "/photos/photo-03.jpg", "alt": "Poker night" },
+              { "src": "/photos/photo-04.jpg", "alt": "At a party" },
+              { "src": "/photos/photo-05.jpg", "alt": "In the mountains" },
+              { "src": "/photos/photo-06.jpg", "alt": "At the lake" },
+              { "src": "/photos/photo-07.jpg", "alt": "In a football stadium" },
+              { "src": "/photos/photo-08.jpg", "alt": "Playing football" },
+              { "src": "/photos/photo-09.jpg", "alt": "Halloween" },
+              { "src": "/photos/photo-10.jpg", "alt": "The south of Chile" },
+              { "src": "/photos/photo-11.jpg", "alt": "Water-skiing" },
+              { "src": "/photos/photo-12.jpg", "alt": "At the lake with friends" },
+              { "src": "/photos/photo-13.jpg", "alt": "Playing football again" },
+              { "src": "/photos/photo-14.jpg", "alt": "Skiing" },
+              { "src": "/photos/photo-15.jpg", "alt": "Handing in my thesis" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "games",
+      "title": "Games",
+      "description": "Small browser games I built for fun.",
+      "hiddenFromNav": false,
+      "slots": [
+        {
+          "type": "prose",
+          "content": {
+            "heading": "Games",
+            "body": "Small browser games. More to come."
+          }
+        },
+        {
+          "type": "game_embed",
+          "content": {
+            "game_id": "snake",
+            "title": "Snake",
+            "description": "Classic. Eat the orange dot, don't run into yourself or the walls.",
+            "controls": ["↑ ↓ ← → / WASD to move", "space to pause", "R to restart"]
+          }
+        },
+        {
+          "type": "game_embed",
+          "content": {
+            "game_id": "dino",
+            "title": "Dino",
+            "description": "Chrome's offline runner. Hop the cacti, duck the birds, see how far I can go before something coral eats me.",
+            "controls": ["↑ / space to jump", "↓ to duck", "R to restart"]
+          }
+        },
+        {
+          "type": "game_embed",
+          "content": {
+            "game_id": "2048",
+            "title": "2048",
+            "description": "Slide the tiles. Equal tiles merge into their double. Score is the sum of every merged value.",
+            "controls": ["↑ ↓ ← → / WASD to move", "swipe on touch", "R to restart"]
+          }
+        }
+      ]
+    }
+  ]
+}

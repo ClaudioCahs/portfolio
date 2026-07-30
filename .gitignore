@@ -2,10 +2,16 @@
 node_modules/
 
 # Build output
-site/dist/
+dist/
 .astro/
+.next/
+.out/
 
-# Private pipeline inputs and intermediate handoffs
+# Runtime state: uploaded CVs, built sites, the SQLite database.
+# Contains personal data — never commit it.
+.data/
+
+# Legacy pipeline directories from the Claude Code prototype
 inputs/
 handoffs/
 
@@ -23,3 +29,12 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# TS incremental build info
+*.tsbuildinfo
+
+# Live-run artifacts
+.out/
+
+# Stray build artifacts
+site.zip

@@ -1,0 +1,210 @@
+---
+import { deriveInitials, type Slot } from '@portfolio/schema';
+import { loadPortfolio } from '../lib/data';
+import { withBase } from '../lib/url';
+
+interface Props {
+  slot: Extract<Slot, { type: 'hero' }>;
+}
+
+const { slot } = Astro.props;
+const { headline, subhead, ctas } = slot.content;
+
+const { site, theme } = loadPortfolio();
+
+// The slot may override the theme's default; otherwise the theme decides.
+const visual = slot.content.visual ?? theme.heroVisual;
+const initials = site.initials || deriveInitials(site.name);
+const photo = slot.content.photo;
+
+// Drafts are marked so the reviewer can find them and the editor can highlight
+// them. The marker never reaches the reader.
+const DRAFT = '[DRAFT] ';
+const isDraft = headline.startsWith(DRAFT) || subhead.startsWith(DRAFT);
+const cleanHeadline = headline.startsWith(DRAFT) ? headline.slice(DRAFT.length) : headline;
+const cleanSubhead = subhead.startsWith(DRAFT) ? subhead.slice(DRAFT.length) : subhead;
+
+const showVisual = visual !== 'none' && !(visual === 'photo' && !photo);
+---
+
+<section class="hero section" data-draft={isDraft ? 'true' : undefined}>
+  <div class:list={['container', 'hero-inner', !showVisual && 'hero-inner--text-only']}>
+    <div class="hero-text">
+      <h1 class="hero-headline">{cleanHeadline}</h1>
+      {cleanSubhead && <p class="hero-subhead">{cleanSubhead}</p>}
+      {
+        ctas.length > 0 && (
+          <div class="hero-ctas">
+            {ctas.map((cta, i) => (
+              <a href={withBase(cta.href)} class:list={['btn', i === 0 ? 'btn-primary' : 'btn-secondary']}>
+                {cta.label}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    {
+      showVisual && (
+        <div class="hero-visual" aria-hidden={visual === 'photo' ? undefined : 'true'}>
+          {visual === 'photo' && photo && (
+            <img class="hero-photo" src={withBase(photo)} alt={site.name} width="380" height="380" />
+          )}
+
+          {visual === 'monogram' && (
+            <div class="hero-monogram">
+              <span>{initials}</span>
+            </div>
+          )}
+
+          {/* Generated from theme tokens, so it recolours with the palette
+              instead of needing a new asset per user. */}
+          {visual === 'abstract_shape' && (
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+              <circle cx="200" cy="200" r="180" fill="var(--color-accent)" opacity="0.08" />
+              <rect
+                x="80" y="80" width="240" height="240" rx="32" fill="none"
+                stroke="var(--color-accent)" stroke-width="3" opacity="0.25"
+                transform="rotate(15 200 200)"
+              />
+              <rect
+                x="110" y="110" width="180" height="180" rx="24" fill="none"
+                stroke="var(--color-accent2)" stroke-width="2.5" opacity="0.45"
+                transform="rotate(-8 200 200)"
+              />
+              <rect
+                x="148" y="148" width="104" height="104" rx="16"
+                fill="var(--color-accent)" opacity="0.18"
+                transform="rotate(5 200 200)"
+              />
+              <circle cx="140" cy="100" r="8" fill="var(--color-accent2)" opacity="0.7" />
+              <circle cx="280" cy="130" r="5" fill="var(--color-accent)" opacity="0.6" />
+              <circle cx="300" cy="280" r="9" fill="var(--color-accent2)" opacity="0.5" />
+              <circle cx="108" cy="270" r="6" fill="var(--color-accent)" opacity="0.5" />
+              <circle cx="200" cy="60" r="4" fill="var(--color-accent2)" opacity="0.8" />
+              <text
+                x="200" y="212" text-anchor="middle" font-size="52" font-weight="800"
+                font-family="var(--font-display)" fill="var(--color-accent)"
+                opacity="0.2" letter-spacing="-2"
+              >
+                {initials}
+              </text>
+            </svg>
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-12);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .hero-inner--text-only {
+    grid-template-columns: 1fr;
+    max-width: 46rem;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .hero-headline {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-subhead {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--color-text-muted);
+    max-width: 42ch;
+    line-height: 1.5;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-svg {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .hero-photo {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero-monogram {
+    display: grid;
+    place-items: center;
+    width: min(100%, 280px);
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-accent) 16%, transparent),
+      color-mix(in srgb, var(--color-accent2) 16%, transparent)
+    );
+    border: 1px solid var(--color-border);
+  }
+
+  .hero-monogram span {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: var(--color-accent);
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+    }
+    .hero-visual {
+      order: -1;
+    }
+    .hero-svg,
+    .hero-monogram {
+      max-width: 240px;
+    }
+  }
+</style>

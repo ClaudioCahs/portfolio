@@ -1,0 +1,87 @@
+---
+import { withBase } from '../lib/url';
+interface Props {
+  emails: string[];
+  links: { label: string; href: string }[];
+  cv: { label: string; href: string } | null;
+  copyright: string;
+}
+
+const { emails, links, cv, copyright } = Astro.props;
+const hasContact = emails.length > 0 || links.length > 0 || cv !== null;
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    {
+      hasContact && (
+        <div class="footer-contact">
+          <h2 class="footer-heading">Get in touch</h2>
+          <ul class="footer-list">
+            {emails.map((email) => (
+              <li>
+                <a href={`mailto:${email}`}>{email}</a>
+              </li>
+            ))}
+            {links.map((link) => (
+              <li>
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {cv && (
+            <a href={withBase(cv.href)} class="btn btn-outline footer-cv">
+              {cv.label}
+            </a>
+          )}
+        </div>
+      )
+    }
+    {copyright && <p class="footer-copyright">{copyright}</p>}
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    padding-block: var(--space-12);
+    margin-top: var(--space-16);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .footer-heading {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-bottom: var(--space-4);
+  }
+
+  .footer-list a {
+    font-size: 0.95rem;
+  }
+
+  .footer-cv {
+    font-size: 0.85rem;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .footer-copyright {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+</style>

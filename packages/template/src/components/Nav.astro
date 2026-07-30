@@ -1,0 +1,236 @@
+---
+import { withBase } from '../lib/url';
+interface Props {
+  siteName: string;
+  initials: string;
+  links: { label: string; href: string }[];
+  cv: { label: string; href: string } | null;
+  showThemeToggle: boolean;
+}
+
+const { siteName, initials, links, cv, showThemeToggle } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+// Compared against the based href, since currentPath carries the base too.
+function isActive(href: string): boolean {
+  const target = withBase(href).replace(/\/$/, '');
+  const here = currentPath.replace(/\/$/, '');
+  if (href === '/') return here === target;
+  return here === target || here.startsWith(`${target}/`);
+}
+---
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href={withBase("/")} class="nav-brand" aria-label={`${siteName} — home`}>
+      <span class="nav-mark" aria-hidden="true">{initials}</span>
+      <span class="nav-name">{siteName}</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+      {
+        links.map((link) => (
+          <a
+            href={withBase(link.href)}
+            class:list={['nav-link', isActive(link.href) && 'nav-link--active']}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="nav-actions">
+      {
+        showThemeToggle && (
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch between light and dark"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" class="sun-core" />
+              <g class="sun-rays">
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </g>
+              <path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+            </svg>
+          </button>
+        )
+      }
+      {cv && <a href={withBase(cv.href)} class="btn btn-primary nav-cv">{cv.label}</a>}
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: var(--space-3);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .nav-mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+  }
+
+  .nav-name {
+    font-size: 0.95rem;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-inline-start: auto;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .nav-link:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+  }
+
+  .nav-link--active {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .theme-toggle:hover {
+    color: var(--color-text);
+    border-color: var(--color-accent);
+  }
+
+  /* One icon, two states: sun in light mode, moon in dark. */
+  .moon {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .sun-core,
+    :global(:root:not([data-theme='light'])) .sun-rays {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .moon {
+      display: block;
+    }
+  }
+
+  :global(:root[data-theme='dark']) .sun-core,
+  :global(:root[data-theme='dark']) .sun-rays {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .moon {
+    display: block;
+  }
+
+  :global(:root[data-theme='light']) .sun-core,
+  :global(:root[data-theme='light']) .sun-rays {
+    display: block;
+  }
+  :global(:root[data-theme='light']) .moon {
+    display: none;
+  }
+
+  .nav-cv {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 760px) {
+    .nav-inner {
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .nav-name {
+      display: none;
+    }
+    .nav-links {
+      order: 3;
+      width: 100%;
+      margin-inline-start: 0;
+      overflow-x: auto;
+      padding-bottom: var(--space-1);
+    }
+    .nav-actions {
+      margin-inline-start: auto;
+    }
+  }
+</style>
+
+<script>
+  // Toggle stamps data-theme on <html> and remembers the choice. The stamped
+  // attribute wins over prefers-color-scheme in both directions.
+  const button = document.querySelector('[data-theme-toggle]');
+  button?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const current = root.dataset.theme ?? (systemDark ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* private mode — the toggle still works for this page view */
+    }
+  });
+</script>

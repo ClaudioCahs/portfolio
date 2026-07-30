@@ -1,0 +1,27 @@
+{
+  "name": "@portfolio/template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Astro static template. Renders any portfolio.json — it knows nothing about any particular person.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.0.0",
+    "@fontsource-variable/inter": "^5.0.0",
+    "@fontsource-variable/manrope": "^5.0.0",
+    "@fontsource-variable/source-serif-4": "^5.0.0",
+    "@fontsource-variable/space-grotesk": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.0.0",
+    "@portfolio/schema": "*",
+    "astro": "^4.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "typescript": "^5.6.0"
+  }
+}

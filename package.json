@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-builder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pipeline and web app that turns a CV + a conversation into a personal portfolio website.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build --workspace @portfolio/schema && npm run build --workspace @portfolio/agent-transport && npm run build --workspace @portfolio/ai && npm run build --workspace @portfolio/builder",
+    "dev": "npm run dev --workspace @portfolio/web",
+    "build:fixture": "npm run build --workspace @portfolio/builder -- --data fixtures/claudio --out .out/claudio",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "smoke:agent": "node packages/agent-transport/smoke.mjs",
+    "e2e": "node scripts/pipeline-e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

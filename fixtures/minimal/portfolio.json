@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "site": {
+    "name": "Amara Okonkwo",
+    "tagline": "Biology undergrad. Field ecology, bad puns, decent bread.",
+    "language": "en",
+    "emails": ["amara@example.org"],
+    "links": [{ "label": "GitHub", "href": "https://github.com/example" }],
+    "cvPath": null,
+    "copyright": "© 2026 Amara Okonkwo",
+    "seo": { "description": "Biology undergrad focused on field ecology." }
+  },
+  "theme": {
+    "name": "Editorial",
+    "light": {
+      "bg": "#fdfcfa",
+      "surface": "#f4f1ea",
+      "border": "#e2ddd1",
+      "text": "#1c1a17",
+      "textMuted": "#5c574d",
+      "accent": "#1f5f4b",
+      "accent2": "#a6521a"
+    },
+    "dark": {
+      "bg": "#141513",
+      "surface": "#1e201c",
+      "border": "#33362f",
+      "text": "#f2f0ea",
+      "textMuted": "#a8a596",
+      "accent": "#7fd4b4",
+      "accent2": "#e8a87c"
+    },
+    "fonts": { "sans": "inter", "display": "source-serif-4" },
+    "density": "airy",
+    "radius": "sharp",
+    "heroVisual": "monogram"
+  },
+  "pages": [
+    {
+      "slug": "",
+      "title": "Home",
+      "description": "Biology undergrad focused on field ecology.",
+      "slots": [
+        {
+          "type": "hero",
+          "content": {
+            "headline": "Amara Okonkwo",
+            "subhead": "Third-year biology student. I spend most weekends counting things in wetlands.",
+            "ctas": [{ "label": "What I've studied", "href": "/about" }]
+          }
+        },
+        {
+          "type": "prose",
+          "content": {
+            "heading": "What I'm about",
+            "body": "I study freshwater ecosystems, mostly macroinvertebrate populations as indicators of water quality. Currently helping on a long-term survey of restored wetland sites."
+          }
+        },
+        { "type": "contact", "content": { "heading": "Say hello" } }
+      ]
+    },
+    {
+      "slug": "about",
+      "title": "About",
+      "description": "Education and languages.",
+      "slots": [
+        {
+          "type": "timeline",
+          "content": {
+            "items": [
+              {
+                "role": "B.Sc. Biological Sciences",
+                "organization": "University of Example",
+                "dates": "2023 – present",
+                "bullets": ["Focus on freshwater ecology and field methods."]
+              }
+            ]
+          }
+        },
+        {
+          "type": "language_list",
+          "content": {
+            "items": [
+              { "language": "English", "level": "Native" },
+              { "language": "Igbo", "level": "Native" },
+              { "language": "French", "level": "B2" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

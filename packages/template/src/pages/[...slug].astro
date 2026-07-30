@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SlotRenderer from '../components/SlotRenderer.astro';
+import { loadPortfolio } from '../lib/data';
+import type { Page } from '@portfolio/schema';
+
+/**
+ * Every route in the site. Replaces the six hand-written page files — the page
+ * list is data now, so a user can have three pages or nine without touching
+ * the template.
+ */
+export async function getStaticPaths() {
+  const { pages } = loadPortfolio();
+  return pages.map((page) => ({
+    // Astro maps `undefined` to the site root; '' would produce '//'.
+    params: { slug: page.slug === '' ? undefined : page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as { page: Page };
+---
+
+<BaseLayout title={page.slug === '' ? undefined : page.title} description={page.description}>
+  <div class={`page page--${page.slug || 'home'}`}>
+    {page.slots.map((slot) => <SlotRenderer slot={slot} />)}
+  </div>
+</BaseLayout>

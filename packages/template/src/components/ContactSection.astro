@@ -1,0 +1,87 @@
+---
+import type { Slot } from '@portfolio/schema';
+import { loadPortfolio } from '../lib/data';
+
+interface Props {
+  slot: Extract<Slot, { type: 'contact' }>;
+}
+
+const { slot } = Astro.props;
+const { site } = loadPortfolio();
+
+const heading = slot.content.heading ?? 'Get in touch';
+const body = slot.content.body ?? '';
+---
+
+<section class="contact-section section">
+  <div class="container">
+    <h2 class="contact-heading">{heading}</h2>
+    {body && <p class="contact-body">{body}</p>}
+
+    <ul class="contact-list">
+      {
+        site.emails.map((email) => (
+          <li>
+            <a href={`mailto:${email}`} class="contact-link">
+              {email}
+            </a>
+          </li>
+        ))
+      }
+      {
+        site.links.map((link) => (
+          <li>
+            <a href={link.href} class="contact-link" target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact-heading {
+    margin-bottom: var(--space-4);
+    position: relative;
+    display: inline-block;
+  }
+
+  .contact-heading::after {
+    content: '';
+    display: block;
+    margin-top: var(--space-2);
+    height: 4px;
+    width: 48px;
+    border-radius: var(--radius-full);
+    background: var(--color-accent2);
+  }
+
+  .contact-body {
+    margin-bottom: var(--space-6);
+    color: var(--color-text-muted);
+  }
+
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .contact-link {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .contact-link:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
+  }
+</style>

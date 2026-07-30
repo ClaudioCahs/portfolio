@@ -1,0 +1,85 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { loadPortfolio } from '../lib/data';
+import { themeCss } from '../lib/tokens';
+import { withBase } from '../lib/url';
+import { deriveInitials, navLinks } from '@portfolio/schema';
+
+interface Props {
+  /** Page title fragment; the site name is appended. */
+  title?: string;
+  description?: string;
+}
+
+const portfolio = loadPortfolio();
+const { site, theme, pages } = portfolio;
+
+const { title, description } = Astro.props;
+
+const pageTitle = title ? `${title} — ${site.name}` : (site.seo.title ?? site.name);
+const pageDescription = description || site.seo.description || site.tagline;
+
+const initials = site.initials || deriveInitials(site.name);
+const links = navLinks(pages);
+const hasDark = theme.dark !== undefined;
+
+// Generated from the theme object at build time — this is the only path by
+// which theme choices become CSS.
+const tokens = themeCss(theme);
+---
+
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={pageDescription} />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style set:html={tokens}></style>
+
+    {
+      hasDark && (
+        <script is:inline>
+          // Applied before first paint so a dark-mode visitor never sees a
+          // white flash. Deliberately inline and tiny.
+          (function () {
+            try {
+              var saved = localStorage.getItem('theme');
+              if (saved === 'dark' || saved === 'light') {
+                document.documentElement.dataset.theme = saved;
+              }
+            } catch (e) {}
+          })();
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <Nav
+      siteName={site.name}
+      initials={initials}
+      links={links}
+      cv={site.cvPath ? { label: site.cvLabel, href: site.cvPath } : null}
+      showThemeToggle={hasDark}
+    />
+    <main>
+      <slot />
+    </main>
+    <Footer
+      emails={site.emails}
+      links={site.links}
+      cv={site.cvPath ? { label: site.cvLabel, href: site.cvPath } : null}
+      copyright={site.copyright}
+    />
+  </body>
+</html>

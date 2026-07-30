@@ -1,0 +1,630 @@
+---
+interface GameEmbedContent {
+  game_id: string;
+  title: string;
+  description?: string;
+  controls?: string[];
+}
+
+interface Props {
+  slot: {
+    type: 'game_embed';
+    content: GameEmbedContent;
+  };
+}
+
+const { slot } = Astro.props;
+const { game_id, title, description } = slot.content as GameEmbedContent;
+// controls prop is intentionally ignored — each game renders its own keycap
+// strip below to match its specific input model.
+
+const supportedGames = ['snake', 'dino', '2048'];
+const isSupported = supportedGames.includes(game_id);
+---
+
+<section class="game-section section">
+  <div class="container">
+    <div class="game-header">
+      <h2 class="game-title">{title}</h2>
+      {description && <p class="game-description">{description}</p>}
+    </div>
+
+    {!isSupported && (
+      <div class="game-placeholder">
+        <p><strong>{game_id}</strong> is not implemented yet.</p>
+      </div>
+    )}
+
+    {isSupported && (
+      <div class="game-board" data-game-id={game_id}>
+
+        <!-- HUD row: game badge + score/best chips + restart button -->
+        <div class="game-meta">
+          <span class="game-badge">{game_id}</span>
+
+          <div class="game-stats">
+            <div class="stat-chip">
+              <span class="stat-label">score</span>
+              <span class="stat-value stat-score" data-score-value>0</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">best</span>
+              <span class="stat-value stat-best" data-best-value>0</span>
+            </div>
+          </div>
+
+          <button class="game-restart-btn" data-restart type="button" aria-label="Restart game">
+            <span class="restart-icon" aria-hidden="true">↻</span>
+            <span>restart</span>
+          </button>
+        </div>
+
+        {game_id === 'snake' && (
+          <canvas
+            class="game-canvas"
+            data-snake-canvas
+            tabindex="0"
+            aria-label="Snake game board — click and use arrow keys"
+          ></canvas>
+        )}
+
+        {game_id === 'dino' && (
+          <canvas
+            class="game-canvas"
+            data-dino-canvas
+            tabindex="0"
+            aria-label="Dino game board — click, then space to jump and arrow-down to duck"
+          ></canvas>
+        )}
+
+        {game_id === '2048' && (
+          <div
+            class="grid-2048"
+            data-twenty48-grid
+            tabindex="0"
+            aria-label="2048 — focus and use arrow keys, or swipe on touch"
+          ></div>
+        )}
+
+        <!-- Snake-specific keycap controls strip -->
+        {game_id === 'snake' && (
+          <div class="game-controls" aria-label="Controls">
+            <div class="control-group">
+              <div class="keycaps">
+                <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
+              </div>
+              <span class="control-label">move</span>
+            </div>
+            <div class="control-group">
+              <div class="keycaps">
+                <kbd>space</kbd>
+              </div>
+              <span class="control-label">pause</span>
+            </div>
+            <div class="control-group">
+              <div class="keycaps">
+                <kbd>R</kbd>
+              </div>
+              <span class="control-label">restart</span>
+            </div>
+          </div>
+        )}
+
+        <!-- Dino-specific keycap controls strip -->
+        {game_id === 'dino' && (
+          <div class="game-controls" aria-label="Controls">
+            <div class="control-group">
+              <div class="keycaps">
+                <kbd>↑</kbd><kbd>space</kbd>
+              </div>
+              <span class="control-label">jump</span>
+            </div>
+            <div class="control-group">
+              <div class="keycaps">
+                <kbd>↓</kbd>
+              </div>
+              <span class="control-label">duck</span>
+            </div>
+            <div class="control-group">
+              <div class="keycaps">
+                <kbd>R</kbd>
+              </div>
+              <span class="control-label">restart</span>
+            </div>
+          </div>
+        )}
+
+        <!-- 2048-specific keycap controls strip -->
+        {game_id === '2048' && (
+          <div class="game-controls" aria-label="Controls">
+            <div class="control-group">
+              <div class="keycaps">
+                <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
+              </div>
+              <span class="control-label">move</span>
+            </div>
+            <div class="control-group">
+              <div class="keycaps">
+                <kbd>R</kbd>
+              </div>
+              <span class="control-label">restart</span>
+            </div>
+          </div>
+        )}
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  import { initSnake }    from '../scripts/games/snake.js';
+  import { initDino }     from '../scripts/games/dino.js';
+  import { initTwenty48 } from '../scripts/games/twenty48.js';
+
+  const SNAKE_BEST_KEY    = 'snake-best';
+  const DINO_BEST_KEY     = 'dino-best';
+  const TWENTY48_BEST_KEY = 'twenty48-best';
+
+  document.querySelectorAll<HTMLElement>('[data-game-id]').forEach((board) => {
+    const gameId = board.dataset.gameId;
+
+    const scoreEl    = board.querySelector<HTMLElement>('[data-score-value]');
+    const bestEl     = board.querySelector<HTMLElement>('[data-best-value]');
+    const restartBtn = board.querySelector<HTMLButtonElement>('[data-restart]');
+
+    if (gameId === 'snake') {
+      const canvas = board.querySelector<HTMLCanvasElement>('[data-snake-canvas]');
+      if (!canvas) return;
+
+      let best = parseInt(localStorage.getItem(SNAKE_BEST_KEY) ?? '0', 10) || 0;
+      if (bestEl) bestEl.textContent = String(best);
+
+      const game = initSnake(canvas, (score: number) => {
+        if (scoreEl) scoreEl.textContent = String(score);
+        if (score > best) {
+          best = score;
+          localStorage.setItem(SNAKE_BEST_KEY, String(best));
+          if (bestEl) bestEl.textContent = String(best);
+          game._newBest = true;
+        } else {
+          game._newBest = false;
+        }
+      });
+
+      const origRestart = game.restart.bind(game);
+      game.restart = () => {
+        game._newBest = false;
+        origRestart();
+      };
+
+      if (restartBtn) {
+        restartBtn.addEventListener('click', () => {
+          game.restart();
+          canvas.focus();
+        });
+      }
+    } else if (gameId === 'dino') {
+      const canvas = board.querySelector<HTMLCanvasElement>('[data-dino-canvas]');
+      if (!canvas) return;
+
+      let best = parseInt(localStorage.getItem(DINO_BEST_KEY) ?? '0', 10) || 0;
+      if (bestEl) bestEl.textContent = String(best);
+
+      const game = initDino(canvas, (score: number) => {
+        if (scoreEl) scoreEl.textContent = String(score);
+        if (score > best) {
+          best = score;
+          localStorage.setItem(DINO_BEST_KEY, String(best));
+          if (bestEl) bestEl.textContent = String(best);
+          game._newBest = true;
+        } else {
+          game._newBest = false;
+        }
+      });
+
+      const origRestart = game.restart.bind(game);
+      game.restart = () => {
+        game._newBest = false;
+        origRestart();
+      };
+
+      if (restartBtn) {
+        restartBtn.addEventListener('click', () => {
+          game.restart();
+          canvas.focus();
+        });
+      }
+    } else if (gameId === '2048') {
+      const grid = board.querySelector<HTMLElement>('[data-twenty48-grid]');
+      if (!grid) return;
+
+      let best = parseInt(localStorage.getItem(TWENTY48_BEST_KEY) ?? '0', 10) || 0;
+      if (bestEl) bestEl.textContent = String(best);
+
+      const game = initTwenty48(grid, (score: number) => {
+        if (scoreEl) scoreEl.textContent = String(score);
+        if (score > best) {
+          best = score;
+          localStorage.setItem(TWENTY48_BEST_KEY, String(best));
+          if (bestEl) bestEl.textContent = String(best);
+          game._newBest = true;
+        } else {
+          game._newBest = false;
+        }
+      });
+
+      const origRestart = game.restart.bind(game);
+      game.restart = () => {
+        game._newBest = false;
+        origRestart();
+      };
+
+      if (restartBtn) {
+        restartBtn.addEventListener('click', () => {
+          game.restart();
+          grid.focus();
+        });
+      }
+    }
+  });
+</script>
+
+<style>
+  .game-section {
+    padding-block: var(--space-8);
+  }
+
+  .game-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .game-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+
+  .game-description {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 60ch;
+  }
+
+  /* ---- Board card ---- */
+  .game-board {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: max-content;
+    margin-inline: auto;
+  }
+
+  /* ---- HUD row ---- */
+  .game-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  /* game name badge — small, mono, muted */
+  .game-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: lowercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+
+  /* score/best chips container */
+  .game-stats {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .stat-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    padding: 4px 14px;
+    min-width: 62px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: 3px;
+  }
+
+  .stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .stat-score {
+    color: var(--color-accent);     /* indigo */
+  }
+
+  .stat-best {
+    color: var(--color-accent2);    /* coral */
+  }
+
+  /* restart button */
+  .game-restart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    border: 1.5px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+
+  .game-restart-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+  }
+
+  .restart-icon {
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+
+  .game-restart-btn:hover .restart-icon {
+    transform: rotate(-180deg);
+  }
+
+  /* ---- Canvas ---- */
+  .game-canvas {
+    display: block;
+    border-radius: var(--radius-md);
+    background: #f6f4ef;
+    cursor: pointer;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .game-canvas:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* ---- Controls strip ---- */
+  .game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-3);
+    width: 100%;
+    justify-content: center;
+  }
+
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .keycaps {
+    display: flex;
+    gap: 3px;
+  }
+
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: #f4f3f0;
+    border: 1px solid #d4d1cc;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text);
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.05);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .control-label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+  }
+
+  /* ---- 2048 ---- */
+  /* Outer grid is rendered by Astro; cells, tile overlay and game-over
+     overlay are created by twenty48.js. The descendant rules below use
+     :global() so they reach those JS-created nodes. */
+  .grid-2048 {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 76px);
+    grid-template-rows: repeat(4, 76px);
+    gap: 10px;
+    padding: 10px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  .grid-2048:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .grid-2048 :global(.cell-2048) {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 6px;
+  }
+
+  .grid-2048 :global(.tiles-2048) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .grid-2048 :global(.tile-2048) {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    transition: transform 120ms ease-out;
+    will-change: transform;
+  }
+
+  .grid-2048 :global(.tile-2048-inner) {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1;
+    transform: scale(1);
+  }
+
+  /* Tighten font as digit count grows so big tiles still fit */
+  .grid-2048 :global(.tile-2048-inner[data-value="128"]),
+  .grid-2048 :global(.tile-2048-inner[data-value="256"]),
+  .grid-2048 :global(.tile-2048-inner[data-value="512"]) {
+    font-size: 1.35rem;
+  }
+  .grid-2048 :global(.tile-2048-inner[data-value="1024"]),
+  .grid-2048 :global(.tile-2048-inner[data-value="2048"]) {
+    font-size: 1.1rem;
+  }
+  .grid-2048 :global(.tile-2048-inner[data-value="4096"]),
+  .grid-2048 :global(.tile-2048-inner[data-value="8192"]),
+  .grid-2048 :global(.tile-2048-inner[data-value="16384"]) {
+    font-size: 0.95rem;
+  }
+
+  .grid-2048 :global(.tile-2048-inner.tile-2048-new) {
+    animation: twenty48-spawn 180ms ease-out;
+  }
+
+  .grid-2048 :global(.tile-2048-inner.tile-2048-merged) {
+    animation: twenty48-pop 180ms ease-out;
+  }
+
+  @keyframes twenty48-spawn {
+    0%   { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes twenty48-pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+
+  /* Game-over overlay — sits inside the grid container */
+  .grid-2048 :global(.overlay-2048) {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 18, 25, 0.55);
+    border-radius: var(--radius-md);
+    z-index: 3;
+  }
+
+  .grid-2048 :global(.overlay-2048.overlay-2048-visible) {
+    display: flex;
+  }
+
+  .grid-2048 :global(.overlay-2048-card) {
+    background: #1a1917;
+    color: #fff;
+    padding: 18px 24px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .grid-2048 :global(.overlay-2048-title) {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+
+  .grid-2048 :global(.overlay-2048-detail) {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.85);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+  }
+
+  .grid-2048 :global(.overlay-2048-sub) {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+  }
+
+  /* ---- Placeholder ---- */
+  .game-placeholder {
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-12) var(--space-6);
+    text-align: center;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 540px) {
+    .game-board {
+      padding: var(--space-3);
+    }
+    .game-canvas {
+      width: 100%;
+    }
+    .game-badge {
+      display: none; /* avoid HUD crowding on very small screens */
+    }
+  }
+</style>

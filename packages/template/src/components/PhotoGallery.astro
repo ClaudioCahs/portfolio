@@ -1,0 +1,144 @@
+---
+import { withBase } from '../lib/url';
+interface PhotoItem {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+interface PhotoGalleryContent {
+  items: PhotoItem[];
+}
+
+interface Props {
+  slot: {
+    type: 'photo_gallery';
+    content: PhotoGalleryContent;
+  };
+}
+
+const { slot } = Astro.props;
+const { items } = slot.content as PhotoGalleryContent;
+---
+
+<section class="gallery-section section">
+  <div class="container">
+    {items.length === 0 ? (
+      <div class="gallery-empty">
+        <p class="gallery-empty-title">No photos yet.</p>
+        <p class="gallery-empty-hint">
+          Drop image files into <code>site/public/photos/</code> and add an entry per photo
+          in <code>site/src/content/pages/photos.yaml</code>.
+        </p>
+      </div>
+    ) : (
+      <ul class="gallery-grid">
+        {items.map((photo) => (
+          <li class="gallery-item">
+            <a href={withBase(photo.src)} class="gallery-link" target="_blank" rel="noopener" aria-label={photo.caption ?? photo.alt}>
+              <img class="gallery-img" src={withBase(photo.src)} alt={photo.alt} loading="lazy" />
+            </a>
+            {photo.caption && <p class="gallery-caption">{photo.caption}</p>}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>
+
+<style>
+  .gallery-section {
+    padding-block: var(--space-8);
+  }
+
+  .gallery-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 768px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+
+  .gallery-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .gallery-link {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .gallery-link:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .gallery-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .gallery-link:hover .gallery-img {
+    transform: scale(1.03);
+  }
+
+  .gallery-caption {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+    padding-inline: var(--space-1);
+  }
+
+  .gallery-empty {
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-12) var(--space-6);
+    text-align: center;
+    background: var(--color-surface);
+  }
+
+  .gallery-empty-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+
+  .gallery-empty-hint {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .gallery-empty code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85em;
+    background: #fff;
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+  }
+</style>
