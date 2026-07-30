@@ -8,13 +8,14 @@
     "apps/*"
   ],
   "scripts": {
-    "build:packages": "npm run build --workspace @portfolio/schema && npm run build --workspace @portfolio/agent-transport && npm run build --workspace @portfolio/ai && npm run build --workspace @portfolio/builder",
+    "start": "npm run build --workspace @portfolio/web && npm run start --workspace @portfolio/web",
     "dev": "npm run dev --workspace @portfolio/web",
+    "build:packages": "npm run build --workspace @portfolio/schema && npm run build --workspace @portfolio/agent-transport && npm run build --workspace @portfolio/ai && npm run build --workspace @portfolio/builder",
     "build:fixture": "npm run build --workspace @portfolio/builder -- --data fixtures/claudio --out .out/claudio",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
     "smoke:agent": "node packages/agent-transport/smoke.mjs",
-    "e2e": "node scripts/pipeline-e2e.mjs"
+    "e2e": "node scripts/pipeline-e2e.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
   },
   "engines": {
     "node": ">=20"

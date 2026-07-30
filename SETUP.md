@@ -49,12 +49,16 @@ You want `ALL CHECKS PASSED`. If it fails, see Troubleshooting below.
 ## 5. Run it
 
 ```bash
-npm run dev
+npm start
 ```
 
 Open **http://localhost:3000** and upload a CV.
 
 That's it — there's no `.env` to create for local use.
+
+`npm start` builds once and serves. Use `npm run dev` only if you're editing the
+code and want hot reload — on Linux it can hit the file-watcher limit (see
+Troubleshooting).
 
 ---
 
@@ -88,8 +92,25 @@ unset ANTHROPIC_API_KEY
 **Port 3000 is already in use**
 
 ```bash
-npm run dev -- -p 3001
+npm start -- -p 3001
 ```
+
+Or find what's on it: `ss -lptn 'sport = :3000'`
+
+**Linux: "ENOSPC: System limit for number of file watchers reached"**
+
+Only affects `npm run dev`. Linux caps how many files a process can watch, and
+Next's dev mode watches everything.
+
+Use `npm start` instead — it doesn't watch files at all, and it's faster. If you
+specifically want hot reload, raise the limit permanently (needs sudo):
+
+```bash
+echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf
+sudo sysctl -p
+```
+
+The errors are noisy but not fatal — the server usually still starts and works.
 
 **A step hangs for several minutes**
 Normal for the interview and the final site generation. If it's genuinely stuck,
